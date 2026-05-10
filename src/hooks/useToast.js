@@ -1,0 +1,15 @@
+"use client";
+import { useState, useCallback } from "react";
+
+export function useToast() {
+  const [toast, setToast] = useState(null);
+
+  const show = useCallback((message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 4000);
+  }, []);
+
+  const hide = useCallback(() => setToast(null), []);
+
+  return { toast, show, hide };
+}
